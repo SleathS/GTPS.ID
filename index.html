@@ -19,6 +19,11 @@
                     colors: {
                         discord: '#5865F2',
                         discordHover: '#4752C4',
+                        cityDark: '#0f131a',
+                        citySlate: '#1e2530',
+                        windowGold: '#facc15',
+                        cloudGray: '#64748b',
+                        pavementPurple: '#7c6f8a',
                     }
                 }
             }
@@ -34,43 +39,57 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
+        /* Overlay gelap kebiruan/keunguan agar selaras dengan langit mendung & gedung malam */
         .bg-overlay {
             background: linear-gradient(
                 180deg,
-                rgba(13, 17, 28, 0.72) 0%,
-                rgba(15, 20, 35, 0.80) 50%,
-                rgba(10, 14, 24, 0.90) 100%
+                rgba(15, 19, 26, 0.72) 0%,
+                rgba(22, 27, 38, 0.78) 55%,
+                rgba(26, 22, 34, 0.88) 100%
             );
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
+            backdrop-filter: blur(2.5px);
+            -webkit-backdrop-filter: blur(2.5px);
         }
         .glass-panel {
-            background: rgba(17, 24, 39, 0.74);
+            background: rgba(15, 19, 26, 0.80);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(250, 204, 21, 0.16);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
         }
         .glass-card-item {
-            background: rgba(30, 41, 59, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(30, 37, 48, 0.68);
+            border: 1px solid rgba(148, 163, 184, 0.14);
             transition: all 0.25s ease;
         }
         .glass-card-item:hover {
-            background: rgba(88, 101, 242, 0.16);
-            border-color: rgba(129, 140, 248, 0.45);
+            background: rgba(250, 204, 21, 0.08);
+            border-color: rgba(250, 204, 21, 0.45);
             transform: translateY(-2px);
         }
-        @keyframes floatGlow {
+        @keyframes glowGoldDiscord {
             0%, 100% {
-                box-shadow: 0 0 25px rgba(88, 101, 242, 0.55), 0 0 50px rgba(56, 189, 248, 0.25);
+                box-shadow: 0 0 22px rgba(88, 101, 242, 0.55), 0 0 42px rgba(250, 204, 21, 0.18);
             }
             50% {
-                box-shadow: 0 0 38px rgba(88, 101, 242, 0.85), 0 0 70px rgba(56, 189, 248, 0.45);
+                box-shadow: 0 0 34px rgba(88, 101, 242, 0.85), 0 0 58px rgba(250, 204, 21, 0.35);
             }
         }
         .btn-discord-glow {
-            animation: floatGlow 3s infinite ease-in-out;
+            animation: glowGoldDiscord 3s infinite ease-in-out;
+        }
+        @keyframes textSwap {
+            0%, 100% {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+            50% {
+                opacity: 0.92;
+                transform: translateY(-2px);
+            }
+        }
+        .rotating-banner-text {
+            transition: opacity 0.45s ease, transform 0.45s ease;
         }
         #rainCanvas {
             position: fixed;
@@ -83,7 +102,7 @@
         }
     </style>
 </head>
-<body class="text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+<body class="text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
 
     <!-- Canvas Animasi Hujan -->
     <canvas id="rainCanvas"></canvas>
@@ -92,17 +111,17 @@
     <div class="bg-overlay min-h-screen relative z-10 flex flex-col justify-between">
         
         <!-- Top Navbar -->
-        <header class="w-full border-b border-white/10 bg-slate-950/40 backdrop-blur-md sticky top-0 z-30">
+        <header class="w-full border-b border-slate-700/60 bg-slate-950/65 backdrop-blur-md sticky top-0 z-30">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center shadow-md">
-                        <span class="text-white font-extrabold text-sm">🌐</span>
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-500 to-indigo-600 flex items-center justify-center shadow-md">
+                        <span class="text-slate-950 font-black text-sm">🌐</span>
                     </div>
                     <div>
                         <span class="font-extrabold text-sm sm:text-base tracking-wide text-white block leading-none">
                             GTPS COMUNITY
                         </span>
-                        <span class="text-[11px] text-sky-300 font-semibold tracking-widest uppercase">
+                        <span class="text-[11px] text-amber-300 font-semibold tracking-widest uppercase">
                             Official Server
                         </span>
                     </div>
@@ -123,17 +142,25 @@
             
             <!-- Hero Call-To-Action Card -->
             <section class="glass-panel rounded-3xl p-7 sm:p-10 text-center mb-8 relative overflow-hidden">
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-sky-500/20 blur-3xl rounded-full pointer-events-none"></div>
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-amber-400/15 blur-3xl rounded-full pointer-events-none"></div>
 
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 text-xs font-bold mb-5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                     <span>Komunitas Resmi GTPS</span>
+                </div>
+
+                <!-- Animasi Teks Bergantian di Atas Tombol Join Discord -->
+                <div class="min-h-[68px] sm:min-h-[76px] flex items-center justify-center mb-5 px-2">
+                    <p id="rotatingHeadline"
+                       class="rotating-banner-text text-lg sm:text-2xl font-extrabold tracking-wide text-amber-300 drop-shadow-[0_2px_10px_rgba(250,204,21,0.28)]">
+                        BUAT GTPS ATAU KREASI KAMU JADI LEBIH RAME DENGAN JOIN GTPS COMUNITY
+                    </p>
                 </div>
 
                 <!-- Tombol Utama JOIN GTPS Comunity -->
                 <div class="mb-7">
                     <a href="https://discord.gg/tB4qnK4WdP" target="_blank" rel="noopener noreferrer"
-                       class="btn-discord-glow inline-flex items-center justify-center gap-3 bg-gradient-to-r from-discord via-indigo-500 to-sky-500 hover:from-discordHover hover:to-sky-600 text-white font-extrabold text-base sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                       class="btn-discord-glow inline-flex items-center justify-center gap-3 bg-gradient-to-r from-discord via-indigo-500 to-amber-500 hover:from-discordHover hover:to-amber-400 text-white font-extrabold text-base sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 127.14 96.36">
                             <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
                         </svg>
@@ -147,8 +174,8 @@
                 </h1>
 
                 <!-- Blockquote Keterangan -->
-                <blockquote class="max-w-2xl mx-auto bg-slate-950/60 border-l-4 border-sky-400 rounded-r-2xl p-4 sm:p-5 text-left text-sm sm:text-base text-slate-200 leading-relaxed shadow-inner">
-                    Tempat kumpulnya seluruh penggiat &amp; pelaku <strong class="text-white">GTPS Indonesia</strong>! Cocok banget buat <strong class="text-sky-300">OWN GTPS</strong> yang mau masuk <em class="text-indigo-300">community</em>, bangun relasi, dan kembangkan server bareng.
+                <blockquote class="max-w-2xl mx-auto bg-slate-950/75 border-l-4 border-amber-400 rounded-r-2xl p-4 sm:p-5 text-left text-sm sm:text-base text-slate-200 leading-relaxed shadow-inner">
+                    Tempat kumpulnya seluruh penggiat &amp; pelaku <strong class="text-white">GTPS Indonesia</strong>! Cocok banget buat <strong class="text-amber-300">OWN GTPS</strong> yang mau masuk <em class="text-indigo-300">community</em>, bangun relasi, dan kembangkan server bareng.
                 </blockquote>
             </section>
 
@@ -157,7 +184,7 @@
                 
                 <!-- Card 1: Keuntungan Khusus Owner Server -->
                 <section class="glass-panel rounded-3xl p-6 sm:p-7">
-                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-white/10">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-700/70">
                         <span class="text-2xl">👑</span>
                         <h2 class="text-lg sm:text-xl font-extrabold text-white">
                             Keuntungan Khusus Owner Server:
@@ -168,25 +195,25 @@
                         <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
                             <span class="text-lg shrink-0 mt-0.5">📋</span>
                             <div>
-                                <strong class="text-white">List Server Aktif</strong> — Server kamu masuk daftar server aktif komunitas
+                                <strong class="text-amber-300">List Server Aktif</strong> — Server kamu masuk daftar server aktif komunitas
                             </div>
                         </li>
                         <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
                             <span class="text-lg shrink-0 mt-0.5">➕</span>
                             <div>
-                                <strong class="text-white">Bisa Add Server Kalian</strong> — Bebas daftarkan &amp; promosikan GTPS milikmu
+                                <strong class="text-amber-300">Bisa Add Server Kalian</strong> — Bebas daftarkan &amp; promosikan GTPS milikmu
                             </div>
                         </li>
                         <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
                             <span class="text-lg shrink-0 mt-0.5">📈</span>
                             <div>
-                                <strong class="text-white">Info Trafik Harga Lock</strong> — Pantau pergerakan harga <em class="text-emerald-300">lock</em> (naik/turun) secara <em class="text-emerald-300">real-time</em>
+                                <strong class="text-amber-300">Info Trafik Harga Lock</strong> — Pantau pergerakan harga <em class="text-yellow-200">lock</em> (naik/turun) secara <em class="text-yellow-200">real-time</em>
                             </div>
                         </li>
                         <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
                             <span class="text-lg shrink-0 mt-0.5">📢</span>
                             <div>
-                                <strong class="text-white">Update Info Server</strong> — Dapatkan dan bagikan <em class="text-indigo-300">update</em> info terbaru seputar server kalian
+                                <strong class="text-amber-300">Update Info Server</strong> — Dapatkan dan bagikan <em class="text-indigo-300">update</em> info terbaru seputar server kalian
                             </div>
                         </li>
                     </ul>
@@ -195,7 +222,7 @@
                 <!-- Card 2: Lengkap Semua Bidang Ada di Sini -->
                 <section class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-white/10">
+                        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-700/70">
                             <span class="text-2xl">🔥</span>
                             <h2 class="text-lg sm:text-xl font-extrabold text-white">
                                 Lengkap Semua Bidang Ada di Sini:
@@ -204,34 +231,34 @@
 
                         <ul class="space-y-3 text-sm">
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
                                 <span class="font-bold text-white">ALL GTPS INDO <span class="font-medium text-slate-300">(Own Server &amp; Staff)</span></span>
                             </li>
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-300 shrink-0"></span>
                                 <span class="font-bold text-white">ALL STREAMER GTPS</span>
                             </li>
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
                                 <span class="font-bold text-white">ALL PROMOTE GTPS</span>
                             </li>
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
                                 <span class="font-bold text-white">ALL DESIGNER GTPS</span>
                             </li>
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
                                 <span class="font-bold text-white">ALL CODER GTPS</span>
                             </li>
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shrink-0"></span>
                                 <span class="font-bold text-white">ALL DESIGNER CITEM GTPS</span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Mini Bottom CTA -->
-                    <div class="mt-6 pt-4 border-t border-white/10">
+                    <div class="mt-6 pt-4 border-t border-slate-700/70">
                         <a href="https://discord.gg/tB4qnK4WdP" target="_blank" rel="noopener noreferrer"
                            class="w-full py-3.5 px-5 rounded-xl bg-discord hover:bg-discordHover text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-discord/30">
                             <span>Gabung Sekarang di Discord</span>
@@ -244,10 +271,32 @@
         </main>
 
         <!-- Footer -->
-        <footer class="border-t border-white/10 bg-slate-950/50 backdrop-blur-md py-5 text-center text-xs text-slate-400">
-            <p>&copy; 2026 <strong class="text-white">GTPS COMUNITY</strong> — All Rights Reserved.</p>
+        <footer class="border-t border-slate-700/60 bg-slate-950/65 backdrop-blur-md py-5 text-center text-xs text-slate-400">
+            <p>&copy; 2026 <strong class="text-amber-300">GTPS COMUNITY</strong> — All Rights Reserved.</p>
         </footer>
     </div>
+
+    <!-- Script Animasi Teks Bergantian -->
+    <script>
+        const headlineEl = document.getElementById('rotatingHeadline');
+        const phrases = [
+            "BUAT GTPS ATAU KREASI KAMU JADI LEBIH RAME DENGAN JOIN GTPS COMUNITY",
+            "BANGUN RELASI, PROMOSI SERVER & KARYA KAMU BERSAMA GTPS COMUNITY"
+        ];
+        let phraseIndex = 0;
+
+        setInterval(() => {
+            headlineEl.style.opacity = '0';
+            headlineEl.style.transform = 'translateY(-6px)';
+
+            setTimeout(() => {
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                headlineEl.textContent = phrases[phraseIndex];
+                headlineEl.style.opacity = '1';
+                headlineEl.style.transform = 'translateY(0)';
+            }, 350);
+        }, 3600);
+    </script>
 
     <!-- Script Animasi Hujan -->
     <script>
@@ -275,8 +324,8 @@
                 this.y = initial ? Math.random() * height : -20 - Math.random() * 100;
                 this.length = 12 + Math.random() * 16;
                 this.speedY = 9 + Math.random() * 7;
-                this.speedX = -1.2; // sedikit miring tertiup angin
-                this.opacity = 0.2 + Math.random() * 0.4;
+                this.speedX = -1.2;
+                this.opacity = 0.22 + Math.random() * 0.38;
                 this.lineWidth = 1 + Math.random() * 0.8;
             }
 
@@ -291,7 +340,7 @@
 
             draw() {
                 ctx.save();
-                ctx.strokeStyle = `rgba(186, 230, 253, ${this.opacity})`;
+                ctx.strokeStyle = `rgba(226, 232, 240, ${this.opacity})`;
                 ctx.lineWidth = this.lineWidth;
                 ctx.lineCap = 'round';
                 ctx.beginPath();
