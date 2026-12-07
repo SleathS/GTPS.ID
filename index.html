@@ -1,1 +1,347 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTPS COMUNITY || INDONESIA — Official Discord Community</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        discord: '#5865F2',
+                        discordHover: '#4752C4',
+                        sakura: '#f472b6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .bg-overlay {
+            background: linear-gradient(
+                180deg,
+                rgba(13, 17, 28, 0.72) 0%,
+                rgba(15, 20, 35, 0.80) 50%,
+                rgba(10, 14, 24, 0.90) 100%
+            );
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.74);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .glass-card-item {
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+        }
+        .glass-card-item:hover {
+            background: rgba(88, 101, 242, 0.16);
+            border-color: rgba(244, 114, 182, 0.45);
+            transform: translateY(-2px);
+        }
+        @keyframes floatGlow {
+            0%, 100% {
+                box-shadow: 0 0 25px rgba(88, 101, 242, 0.55), 0 0 50px rgba(244, 114, 182, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(88, 101, 242, 0.85), 0 0 70px rgba(244, 114, 182, 0.45);
+            }
+        }
+        .btn-discord-glow {
+            animation: floatGlow 3s infinite ease-in-out;
+        }
+        #sakuraCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Canvas Animasi Daun / Kelopak Sakura Berjatuhan -->
+    <canvas id="sakuraCanvas"></canvas>
+
+    <!-- Lapisan Overlay & Konten Utama -->
+    <div class="bg-overlay min-h-screen relative z-10 flex flex-col justify-between">
+        
+        <!-- Top Navbar -->
+        <header class="w-full border-b border-white/10 bg-slate-950/40 backdrop-blur-md sticky top-0 z-30">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-pink-500 to-amber-400 flex items-center justify-center shadow-md">
+                        <span class="text-white font-extrabold text-sm">🌐</span>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-sm sm:text-base tracking-wide text-white block leading-none">
+                            GTPS COMUNITY
+                        </span>
+                        <span class="text-[11px] text-pink-300 font-semibold tracking-widest uppercase">
+                            Indonesia
+                        </span>
+                    </div>
+                </div>
+
+                <a href="https://discord.gg/tB4qnK4WdP" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-discord hover:bg-discordHover text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition-all shadow-lg shadow-discord/30 hover:scale-105 active:scale-95">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 127.14 96.36">
+                        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                    </svg>
+                    <span>JOIN GTPS Comunity</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 w-full">
+            
+            <!-- Hero Call-To-Action Card -->
+            <section class="glass-panel rounded-3xl p-7 sm:p-10 text-center mb-8 relative overflow-hidden">
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-pink-500/20 blur-3xl rounded-full pointer-events-none"></div>
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-200 text-xs font-bold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Komunitas Resmi GTPS Indonesia</span>
+                </div>
+
+                <!-- Tombol Utama JOIN GTPS Comunity -->
+                <div class="mb-7">
+                    <a href="https://discord.gg/tB4qnK4WdP" target="_blank" rel="noopener noreferrer"
+                       class="btn-discord-glow inline-flex items-center justify-center gap-3 bg-gradient-to-r from-discord via-indigo-500 to-pink-500 hover:from-discordHover hover:to-pink-600 text-white font-extrabold text-base sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 127.14 96.36">
+                            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                        </svg>
+                        <span>JOIN GTPS Comunity</span>
+                    </a>
+                </div>
+
+                <!-- Judul Utama -->
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-5">
+                    🌐 GTPS COMUNITY <span class="text-pink-400">||</span> <span class="bg-gradient-to-r from-rose-400 via-white to-slate-200 bg-clip-text text-transparent">INDONESIA</span>
+                </h1>
+
+                <!-- Blockquote Keterangan -->
+                <blockquote class="max-w-2xl mx-auto bg-slate-950/60 border-l-4 border-pink-400 rounded-r-2xl p-4 sm:p-5 text-left text-sm sm:text-base text-slate-200 leading-relaxed shadow-inner">
+                    Tempat kumpulnya seluruh penggiat &amp; pelaku <strong class="text-white">GTPS Indonesia</strong>! Cocok banget buat <strong class="text-pink-300">OWN GTPS</strong> yang mau masuk <em class="text-indigo-300">community</em>, bangun relasi, dan kembangkan server bareng.
+                </blockquote>
+            </section>
+
+            <!-- Grid 2 Kolom: Keuntungan Owner & Semua Bidang -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card 1: Keuntungan Khusus Owner Server -->
+                <section class="glass-panel rounded-3xl p-6 sm:p-7">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-white/10">
+                        <span class="text-2xl">👑</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-white">
+                            Keuntungan Khusus Owner Server:
+                        </h2>
+                    </div>
+
+                    <ul class="space-y-3.5 text-sm text-slate-200">
+                        <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-lg shrink-0 mt-0.5">📋</span>
+                            <div>
+                                <strong class="text-white">List Server Aktif</strong> — Server kamu masuk daftar server aktif komunitas
+                            </div>
+                        </li>
+                        <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-lg shrink-0 mt-0.5">➕</span>
+                            <div>
+                                <strong class="text-white">Bisa Add Server Kalian</strong> — Bebas daftarkan &amp; promosikan GTPS milikmu
+                            </div>
+                        </li>
+                        <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-lg shrink-0 mt-0.5">📈</span>
+                            <div>
+                                <strong class="text-white">Info Trafik Harga Lock</strong> — Pantau pergerakan harga <em class="text-emerald-300">lock</em> (naik/turun) secara <em class="text-emerald-300">real-time</em>
+                            </div>
+                        </li>
+                        <li class="glass-card-item rounded-2xl p-3.5 flex items-start gap-3">
+                            <span class="text-lg shrink-0 mt-0.5">📢</span>
+                            <div>
+                                <strong class="text-white">Update Info Server</strong> — Dapatkan dan bagikan <em class="text-indigo-300">update</em> info terbaru seputar server kalian
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Card 2: Lengkap Semua Bidang Ada di Sini -->
+                <section class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 pb-4 mb-5 border-b border-white/10">
+                            <span class="text-2xl">🔥</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-white">
+                                Lengkap Semua Bidang Ada di Sini:
+                            </h2>
+                        </div>
+
+                        <ul class="space-y-3 text-sm">
+                            <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pink-400 shrink-0"></span>
+                                <span class="font-bold text-white">ALL GTPS INDO <span class="font-medium text-slate-300">(Own Server &amp; Staff)</span></span>
+                            </li>
+                            <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                                <span class="font-bold text-white">ALL STREAMER GTPS</span>
+                            </li>
+                            <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span class="font-bold text-white">ALL PROMOTE GTPS</span>
+                            </li>
+                            <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                                <span class="font-bold text-white">ALL DESIGNER GTPS</span>
+                            </li>
+                            <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+                                <span class="font-bold text-white">ALL CODER GTPS</span>
+                            </li>
+                            <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
+                                <span class="font-bold text-white">ALL DESIGNER CITEM GTPS</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Mini Bottom CTA -->
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                        <a href="https://discord.gg/tB4qnK4WdP" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-5 rounded-xl bg-discord hover:bg-discordHover text-white font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-discord/30">
+                            <span>Gabung Sekarang di Discord</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/10 bg-slate-950/50 backdrop-blur-md py-5 text-center text-xs text-slate-400">
+            <p>&copy; 2026 <strong class="text-white">GTPS COMUNITY || INDONESIA</strong> — All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Script Animasi Daun / Kelopak Sakura Berjatuhan -->
+    <script>
+        const canvas = document.getElementById('sakuraCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const PETAL_COUNT = 45;
+        const petals = [];
+
+        const sakuraColors = [
+            'rgba(255, 183, 197, 0.85)',
+            'rgba(255, 158, 181, 0.80)',
+            'rgba(244, 114, 182, 0.75)',
+            'rgba(251, 207, 232, 0.90)'
+        ];
+
+        class SakuraPetal {
+            constructor(initial = false) {
+                this.reset(initial);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -20;
+                this.size = 7 + Math.random() * 9;
+                this.speedY = 0.8 + Math.random() * 1.4;
+                this.speedX = -0.5 + Math.random() * 1.0;
+                this.swayAmplitude = 0.6 + Math.random() * 1.2;
+                this.swaySpeed = 0.015 + Math.random() * 0.025;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.04;
+                this.phase = Math.random() * Math.PI * 2;
+                this.color = sakuraColors[Math.floor(Math.random() * sakuraColors.length)];
+            }
+
+            update() {
+                this.phase += this.swaySpeed;
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.phase) * this.swayAmplitude;
+                this.angle += this.spin;
+
+                if (this.y > height + 20 || this.x < -30 || this.x > width + 30) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(
+                    this.size * 0.5, -this.size * 0.5,
+                    this.size, this.size * 0.2,
+                    0, this.size
+                );
+                ctx.bezierCurveTo(
+                    -this.size, this.size * 0.2,
+                    -this.size * 0.5, -this.size * 0.5,
+                    0, 0
+                );
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < PETAL_COUNT; i++) {
+            petals.push(new SakuraPetal(true));
+        }
+
+        function animateSakura() {
+            ctx.clearRect(0, 0, width, height);
+            for (const petal of petals) {
+                petal.update();
+                petal.draw();
+            }
+            requestAnimationFrame(animateSakura);
+        }
+
+        animateSakura();
+    </script>
+</body>
+</html>
 
