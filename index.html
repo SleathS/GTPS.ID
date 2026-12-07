@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GTPS COMUNITY || INDONESIA — Official Discord Community</title>
+    <title>GTPS COMUNITY — Official Discord Community</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,6 @@
                     colors: {
                         discord: '#5865F2',
                         discordHover: '#4752C4',
-                        sakura: '#f472b6',
                     }
                 }
             }
@@ -59,21 +58,21 @@
         }
         .glass-card-item:hover {
             background: rgba(88, 101, 242, 0.16);
-            border-color: rgba(244, 114, 182, 0.45);
+            border-color: rgba(129, 140, 248, 0.45);
             transform: translateY(-2px);
         }
         @keyframes floatGlow {
             0%, 100% {
-                box-shadow: 0 0 25px rgba(88, 101, 242, 0.55), 0 0 50px rgba(244, 114, 182, 0.25);
+                box-shadow: 0 0 25px rgba(88, 101, 242, 0.55), 0 0 50px rgba(56, 189, 248, 0.25);
             }
             50% {
-                box-shadow: 0 0 38px rgba(88, 101, 242, 0.85), 0 0 70px rgba(244, 114, 182, 0.45);
+                box-shadow: 0 0 38px rgba(88, 101, 242, 0.85), 0 0 70px rgba(56, 189, 248, 0.45);
             }
         }
         .btn-discord-glow {
             animation: floatGlow 3s infinite ease-in-out;
         }
-        #sakuraCanvas {
+        #rainCanvas {
             position: fixed;
             top: 0;
             left: 0;
@@ -84,10 +83,10 @@
         }
     </style>
 </head>
-<body class="text-slate-100 antialiased selection:bg-pink-500 selection:text-white">
+<body class="text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Canvas Animasi Daun / Kelopak Sakura Berjatuhan -->
-    <canvas id="sakuraCanvas"></canvas>
+    <!-- Canvas Animasi Hujan -->
+    <canvas id="rainCanvas"></canvas>
 
     <!-- Lapisan Overlay & Konten Utama -->
     <div class="bg-overlay min-h-screen relative z-10 flex flex-col justify-between">
@@ -96,15 +95,15 @@
         <header class="w-full border-b border-white/10 bg-slate-950/40 backdrop-blur-md sticky top-0 z-30">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-pink-500 to-amber-400 flex items-center justify-center shadow-md">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center shadow-md">
                         <span class="text-white font-extrabold text-sm">🌐</span>
                     </div>
                     <div>
                         <span class="font-extrabold text-sm sm:text-base tracking-wide text-white block leading-none">
                             GTPS COMUNITY
                         </span>
-                        <span class="text-[11px] text-pink-300 font-semibold tracking-widest uppercase">
-                            Indonesia
+                        <span class="text-[11px] text-sky-300 font-semibold tracking-widest uppercase">
+                            Official Server
                         </span>
                     </div>
                 </div>
@@ -124,17 +123,17 @@
             
             <!-- Hero Call-To-Action Card -->
             <section class="glass-panel rounded-3xl p-7 sm:p-10 text-center mb-8 relative overflow-hidden">
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-pink-500/20 blur-3xl rounded-full pointer-events-none"></div>
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 bg-sky-500/20 blur-3xl rounded-full pointer-events-none"></div>
 
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-200 text-xs font-bold mb-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-200 text-xs font-bold mb-5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>Komunitas Resmi GTPS Indonesia</span>
+                    <span>Komunitas Resmi GTPS</span>
                 </div>
 
                 <!-- Tombol Utama JOIN GTPS Comunity -->
                 <div class="mb-7">
                     <a href="https://discord.gg/tB4qnK4WdP" target="_blank" rel="noopener noreferrer"
-                       class="btn-discord-glow inline-flex items-center justify-center gap-3 bg-gradient-to-r from-discord via-indigo-500 to-pink-500 hover:from-discordHover hover:to-pink-600 text-white font-extrabold text-base sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
+                       class="btn-discord-glow inline-flex items-center justify-center gap-3 bg-gradient-to-r from-discord via-indigo-500 to-sky-500 hover:from-discordHover hover:to-sky-600 text-white font-extrabold text-base sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]">
                         <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 127.14 96.36">
                             <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
                         </svg>
@@ -144,12 +143,12 @@
 
                 <!-- Judul Utama -->
                 <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-5">
-                    🌐 GTPS COMUNITY <span class="text-pink-400">||</span> <span class="bg-gradient-to-r from-rose-400 via-white to-slate-200 bg-clip-text text-transparent">INDONESIA</span>
+                    🌐 GTPS COMUNITY
                 </h1>
 
                 <!-- Blockquote Keterangan -->
-                <blockquote class="max-w-2xl mx-auto bg-slate-950/60 border-l-4 border-pink-400 rounded-r-2xl p-4 sm:p-5 text-left text-sm sm:text-base text-slate-200 leading-relaxed shadow-inner">
-                    Tempat kumpulnya seluruh penggiat &amp; pelaku <strong class="text-white">GTPS Indonesia</strong>! Cocok banget buat <strong class="text-pink-300">OWN GTPS</strong> yang mau masuk <em class="text-indigo-300">community</em>, bangun relasi, dan kembangkan server bareng.
+                <blockquote class="max-w-2xl mx-auto bg-slate-950/60 border-l-4 border-sky-400 rounded-r-2xl p-4 sm:p-5 text-left text-sm sm:text-base text-slate-200 leading-relaxed shadow-inner">
+                    Tempat kumpulnya seluruh penggiat &amp; pelaku <strong class="text-white">GTPS Indonesia</strong>! Cocok banget buat <strong class="text-sky-300">OWN GTPS</strong> yang mau masuk <em class="text-indigo-300">community</em>, bangun relasi, dan kembangkan server bareng.
                 </blockquote>
             </section>
 
@@ -205,7 +204,7 @@
 
                         <ul class="space-y-3 text-sm">
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
-                                <span class="w-2.5 h-2.5 rounded-full bg-pink-400 shrink-0"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0"></span>
                                 <span class="font-bold text-white">ALL GTPS INDO <span class="font-medium text-slate-300">(Own Server &amp; Staff)</span></span>
                             </li>
                             <li class="glass-card-item rounded-xl px-4 py-3 flex items-center gap-3">
@@ -246,13 +245,13 @@
 
         <!-- Footer -->
         <footer class="border-t border-white/10 bg-slate-950/50 backdrop-blur-md py-5 text-center text-xs text-slate-400">
-            <p>&copy; 2026 <strong class="text-white">GTPS COMUNITY || INDONESIA</strong> — All Rights Reserved.</p>
+            <p>&copy; 2026 <strong class="text-white">GTPS COMUNITY</strong> — All Rights Reserved.</p>
         </footer>
     </div>
 
-    <!-- Script Animasi Daun / Kelopak Sakura Berjatuhan -->
+    <!-- Script Animasi Hujan -->
     <script>
-        const canvas = document.getElementById('sakuraCanvas');
+        const canvas = document.getElementById('rainCanvas');
         const ctx = canvas.getContext('2d');
 
         let width = canvas.width = window.innerWidth;
@@ -263,85 +262,60 @@
             height = canvas.height = window.innerHeight;
         });
 
-        const PETAL_COUNT = 45;
-        const petals = [];
+        const DROP_COUNT = 120;
+        const drops = [];
 
-        const sakuraColors = [
-            'rgba(255, 183, 197, 0.85)',
-            'rgba(255, 158, 181, 0.80)',
-            'rgba(244, 114, 182, 0.75)',
-            'rgba(251, 207, 232, 0.90)'
-        ];
-
-        class SakuraPetal {
+        class RainDrop {
             constructor(initial = false) {
                 this.reset(initial);
             }
 
             reset(initial = false) {
                 this.x = Math.random() * width;
-                this.y = initial ? Math.random() * height : -20;
-                this.size = 7 + Math.random() * 9;
-                this.speedY = 0.8 + Math.random() * 1.4;
-                this.speedX = -0.5 + Math.random() * 1.0;
-                this.swayAmplitude = 0.6 + Math.random() * 1.2;
-                this.swaySpeed = 0.015 + Math.random() * 0.025;
-                this.angle = Math.random() * Math.PI * 2;
-                this.spin = (Math.random() - 0.5) * 0.04;
-                this.phase = Math.random() * Math.PI * 2;
-                this.color = sakuraColors[Math.floor(Math.random() * sakuraColors.length)];
+                this.y = initial ? Math.random() * height : -20 - Math.random() * 100;
+                this.length = 12 + Math.random() * 16;
+                this.speedY = 9 + Math.random() * 7;
+                this.speedX = -1.2; // sedikit miring tertiup angin
+                this.opacity = 0.2 + Math.random() * 0.4;
+                this.lineWidth = 1 + Math.random() * 0.8;
             }
 
             update() {
-                this.phase += this.swaySpeed;
                 this.y += this.speedY;
-                this.x += this.speedX + Math.sin(this.phase) * this.swayAmplitude;
-                this.angle += this.spin;
+                this.x += this.speedX;
 
-                if (this.y > height + 20 || this.x < -30 || this.x > width + 30) {
+                if (this.y > height + 20 || this.x < -20) {
                     this.reset(false);
                 }
             }
 
             draw() {
                 ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.angle);
-                ctx.fillStyle = this.color;
-
+                ctx.strokeStyle = `rgba(186, 230, 253, ${this.opacity})`;
+                ctx.lineWidth = this.lineWidth;
+                ctx.lineCap = 'round';
                 ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.bezierCurveTo(
-                    this.size * 0.5, -this.size * 0.5,
-                    this.size, this.size * 0.2,
-                    0, this.size
-                );
-                ctx.bezierCurveTo(
-                    -this.size, this.size * 0.2,
-                    -this.size * 0.5, -this.size * 0.5,
-                    0, 0
-                );
-                ctx.closePath();
-                ctx.fill();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x + this.speedX * 1.4, this.y + this.length);
+                ctx.stroke();
                 ctx.restore();
             }
         }
 
-        for (let i = 0; i < PETAL_COUNT; i++) {
-            petals.push(new SakuraPetal(true));
+        for (let i = 0; i < DROP_COUNT; i++) {
+            drops.push(new RainDrop(true));
         }
 
-        function animateSakura() {
+        function animateRain() {
             ctx.clearRect(0, 0, width, height);
-            for (const petal of petals) {
-                petal.update();
-                petal.draw();
+            for (const drop of drops) {
+                drop.update();
+                drop.draw();
             }
-            requestAnimationFrame(animateSakura);
+            requestAnimationFrame(animateRain);
         }
 
-        animateSakura();
+        animateRain();
     </script>
 </body>
 </html>
-
